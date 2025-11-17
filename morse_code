@@ -1,0 +1,57 @@
+morse_code ={
+    'A': '.-',    'B': '-...',  'C': '-.-.',
+    'D': '-..',   'E': '.',     'F': '..-.',
+    'G': '--.',   'H': '....',  'I': '..',
+    'J': '.---',  'K': '-.-',   'L': '.-..',
+    'M': '--',    'N': '-.',    'O': '---',
+    'P': '.--.',  'Q': '--.-',  'R': '.-.',
+    'S': '...',   'T': '-',     'U': '..-.',
+    'V': '...-',  'W': '.--',   'X': '-..-',
+    'Y': '-.--',  'Z': '--..',
+    '0': '-----', '1': '.----', '2': '..---',
+    '3': '...--', '4': '....-', '5': '.....',
+    '6': '-....', '7': '--...', '8': '---..',
+    '9': '----.',
+    ' ': '/'
+}
+def text_to_morse(text):
+    morse_text = []
+    for char in text.upper():
+        if char in morse_code:
+            morse_text.append(morse_code[char])
+        else:
+            morse_text.append('?')  # Unknown character
+    return ' '.join(morse_text)
+
+def morse_to_text(morse):
+    reverse_morse_code = {v: k for k, v in morse_code.items()}
+    words = morse.split(' / ')
+    decoded_words = []
+    for word in words:
+        chars = word.split()
+        decoded_chars = []
+        for char in chars:
+            if char in reverse_morse_code:
+                decoded_chars.append(reverse_morse_code[char])
+            else:
+                decoded_chars.append('?')  # Unknown Morse code
+        decoded_words.append(''.join(decoded_chars))
+    return ' '.join(decoded_words)
+
+def main():
+    while True:
+        choice = input("Choose an option: 1) Text to Morse 2) Morse to Text 3) Exit: ")
+        if choice == '1':
+            text = input("Enter text to convert to Morse code: ")
+            print("Morse Code:", text_to_morse(text))
+        elif choice == '2':
+            morse = input("Enter Morse code to convert to text (use '/' for space): ")
+            print("Text:", morse_to_text(morse))
+        elif choice == '3':
+            print("Exiting the program.")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+
+if __name__ == "__main__":
+    main()
